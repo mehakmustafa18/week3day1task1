@@ -1,0 +1,97 @@
+{
+  "info": {
+    "name": "Task Manager API",
+    "description": "Complete Postman collection for Task Manager API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All Tasks",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/tasks",
+          "host": ["http://localhost:3000"],
+          "path": ["api", "tasks"]
+        }
+      }
+    },
+    {
+      "name": "Get All Tasks (Filter by title)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/tasks?title=learn",
+          "host": ["http://localhost:3000"],
+          "path": ["api", "tasks"],
+          "query": [{ "key": "title", "value": "learn" }]
+        }
+      }
+    },
+    {
+      "name": "Get Task by ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/tasks/1",
+          "host": ["http://localhost:3000"],
+          "path": ["api", "tasks", "1"]
+        }
+      }
+    },
+    {
+      "name": "Create Task",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Learn Postman\",\n  \"completed\": false\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tasks",
+          "host": ["http://localhost:3000"],
+          "path": ["api", "tasks"]
+        }
+      }
+    },
+    {
+      "name": "Update Task",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Learn Express (Updated)\",\n  \"completed\": true\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tasks/1",
+          "host": ["http://localhost:3000"],
+          "path": ["api", "tasks", "1"]
+        }
+      }
+    },
+    {
+      "name": "Delete Task",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://localhost:3000/api/tasks/1",
+          "host": ["http://localhost:3000"],
+          "path": ["api", "tasks", "1"]
+        }
+      }
+    },
+    {
+      "name": "Get Stats",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/stats",
+          "host": ["http://localhost:3000"],
+          "path": ["api", "stats"]
+        }
+      }
+    }
+  ]
+}
